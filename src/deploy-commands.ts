@@ -90,8 +90,8 @@ import { data as percentageCommand } from './commands/percentage.js';
 import { data as warnCommand } from './commands/warn.js';
 import { data as purgeCommand } from './commands/purge.js';
 import { data as renameCommand } from './commands/rename.js';
-import { data as botstatsCommand } from './commands/botstatus.js';
-import { data as permissionsCommand } from './commands/premissions.js';
+import { data as botstatsCommand } from './commands/botstats.js';
+import { data as permissionsCommand } from './commands/permissions.js';
 import { data as emojistatsCommand } from './commands/emojistats.js';
 import { data as guessCommand } from './commands/guess.js';
 import { data as ticCommand } from './commands/tic.js';
@@ -103,6 +103,26 @@ import { data as triviaCommand } from './commands/trivia.js';
 import { data as emojifyCommand } from './commands/emojify.js';
 import { data as serversCommand } from './commands/servers.js';
 import { data as helpCommand } from './commands/help.js';
+
+// New commands
+import { data as musicCommand } from './commands/music.js';
+import { data as muteCommand } from './commands/mute.js';
+import { data as unmuteCommand } from './commands/unmute.js';
+import { data as deafenCommand } from './commands/deafen.js';
+import { data as undeafenCommand } from './commands/undeafen.js';
+import { data as disconnectCommand } from './commands/disconnect.js';
+import { data as voicekickCommand } from './commands/voicekick.js';
+import { data as historyCommand } from './commands/history.js';
+import { data as warningsCommand } from './commands/warnings.js';
+import { data as auditCommand } from './commands/audit.js';
+import { data as systemCommand } from './commands/system.js';
+import { data as reloadCommand } from './commands/reload.js';
+import { data as evalCommand } from './commands/eval.js';
+import { data as execCommand } from './commands/exec.js';
+import { data as gitCommand } from './commands/git.js';
+import { data as backupCommand } from './commands/backup.js';
+import { data as pm2Command } from './commands/pm2.js';
+import { data as envCommand } from './commands/env.js';
 
 const commands = [
   askCommand.toJSON(),
@@ -204,7 +224,25 @@ const commands = [
   triviaCommand.toJSON(),
   emojifyCommand.toJSON(),
   serversCommand.toJSON(),
-  helpCommand.toJSON()
+  helpCommand.toJSON(),
+  musicCommand.toJSON(),
+  muteCommand.toJSON(),
+  unmuteCommand.toJSON(),
+  deafenCommand.toJSON(),
+  undeafenCommand.toJSON(),
+  disconnectCommand.toJSON(),
+  voicekickCommand.toJSON(),
+  historyCommand.toJSON(),
+  warningsCommand.toJSON(),
+  auditCommand.toJSON(),
+  systemCommand.toJSON(),
+  reloadCommand.toJSON(),
+  evalCommand.toJSON(),
+  execCommand.toJSON(),
+  gitCommand.toJSON(),
+  backupCommand.toJSON(),
+  pm2Command.toJSON(),
+  envCommand.toJSON()
 ];
 
 const clientId = process.env.CLIENT_ID!;

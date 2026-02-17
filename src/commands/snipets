@@ -1,0 +1,42 @@
+import { SlashCommandBuilder } from '@discordjs/builders';
+import { CommandInteraction, EmbedBuilder, MessageFlags } from 'discord.js';
+
+// Store deleted messages (in production, use a database)
+const deletedMessages = new Map<string, { content: string; author: string; timestamp: number }>();
+
+export function addDeletedMessage(channelId: string, content: string, author: string) {
+    deletedMessages.set(channelId, { content, author, timestamp: Date.now() });
+    // Auto-clear after 1 hour
+    setTimeout(() => deletedMessages.delete(channelId), 3600000);
+}
+
+export const data = new SlashCommandBuilder()
+    .setName('snipe')
+    .setDescription('Snipe the last deleted message');
+
+export async function execute(interaction: CommandInteraction) {
+    if (!interaction.isChatInputCommand()) return;
+    if (!interaction.channel) return;
+
+    const deleted = deletedMessages.get(interaction.channel.id);
+
+    if (!deleted) {
+        return interaction.reply({ 
+            content: '❌ No recently deleted messages found in this channel.', 
+            flags: MessageFlags.Ephemeral 
+        });
+    }
+
+    const embed = new EmbedBuilder()
+        .setTitle('🔫 Sniped Message')
+        .setDescription(deleted.content)
+        .addFields(
+            { name: '👤 Author', value: deleted.author, inline: true },
+            { name: '⏰ Deleted', value: `<t:${Math.floor(deleted.timestamp / 1000)}:R>`, inline: true }
+        )
+        .setColor(0x5865F2)
+        .setFooter({ text: `Requested by ${interaction.user.tag}` })
+        .setTimestamp();
+
+    await interaction.reply({ embeds: [embed] });
+}
